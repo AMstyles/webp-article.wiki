@@ -1,15 +1,15 @@
-# Optimizing Image Performance with Dynamic Compression and WebP Conversion
+# Optimizing Image Performance with Azure Blob Storage, Compression, and WebP Conversion
 
-When I first encountered large PNG and JPEG images on my website, the slow loading times became a major issue. This was particularly problematic for users on slower networks. I started by caching the images, which helped on subsequent loads, but the initial load was still slow due to large image sizes.
+When I first encountered slow loading times on my website, especially with large PNG and JPEG images, I realized that optimizing image performance was crucial for improving user experience, particularly for those on slower networks. Using Azure Blob Triggers, I set up an automated process to listen for image uploads, apply dynamic compression, and convert images to the efficient WebP format.
 
 ## Step 1: Caching
 
-I cached the images to speed up subsequent loads. By implementing caching, the website loaded faster after the first visit since the images were already stored locally in the browser. Here's a snippet of how I checked for cached images and set appropriate headers:
+To begin, I implemented caching to accelerate subsequent loads by storing images locally in the browser. Here’s how I checked for cached images and set appropriate headers:
 
 ```javascript
 if (!properties.cacheControl) {
   await originalBlobClient.setHTTPHeaders({
-    blobCacheControl: cacheControlValue, //cacheControlValue="public,max-age:604800" [1week]
+    blobCacheControl: cacheControlValue, // cacheControlValue="public,max-age:604800" [1 week]
     blobContentType: properties.contentType,
   });
 }
@@ -17,11 +17,11 @@ if (!properties.cacheControl) {
 
 ## Step 2: Lossy Compression
 
-Next, I began compressing images lossily. For smaller elements like cards, I created a lower resolution version, reserving the high-resolution version for larger displays. This reduced file sizes significantly and optimized the experience for different device sizes.
+Next, I applied lossy compression to reduce file sizes, keeping the balance between quality and performance. For smaller elements like cards, I generated a lower-resolution version while keeping high-resolution images for larger displays.
 
 ## Step 3: WebP Format with 80% Compression
 
-For all images, I applied an 80% lossy compression to optimize both file size and quality. This compression was ideal for high-quality images, significantly reducing their size while maintaining visual clarity. Once converted, I uploaded the WebP version back to Azure Blob Storage:
+WebP is a modern image format that offers excellent compression without compromising quality. I applied 80% lossy compression to all images, reducing file sizes by up to 95%, and then uploaded the WebP versions back to Azure Blob Storage:
 
 ```javascript
 const webpBuffer = await sharp(originalImageBuffer)
@@ -33,14 +33,9 @@ await webpBlobClient.upload(webpBuffer, webpBuffer.length, {
 });
 ```
 
-This approach cut down the size while still offering a visually sharp image.
-
 ## Step 4: Dynamic Compression
 
-The issue with uniform compression was that low-resolution images suffered too much quality loss. To solve this, I built a dynamic compression algorithm using the Sharp Node.js library. It adjusts compression based on the image resolution:
-
-- Small images were lightly compressed.
-- High-resolution images were compressed aggressively.
+Uniform compression caused quality loss in low-resolution images, so I built a dynamic compression algorithm using the Sharp Node.js library. This algorithm compresses images based on their resolution, allowing higher compression for larger images and lighter compression for smaller ones:
 
 ```javascript
 const convertImageBufferToWebp = async (originalImageBuffer) => {
@@ -73,7 +68,7 @@ const convertImageBufferToWebp = async (originalImageBuffer) => {
 
 ## WebP Conversion Workflow
 
-Finally, I created a blob trigger that listened for new images uploaded to Azure Blob Storage. When an image was uploaded, I checked if it was already cached. If not, I downloaded the image, converted it to WebP, and uploaded it back to storage:
+Using Azure Blob Triggers, I set up a workflow to listen for new image uploads to Azure Blob Storage. Upon upload, the system checks if an image is already cached. If not, it downloads the image, applies WebP conversion and compression, and then re-uploads it back to storage:
 
 ```javascript
 if (!blobName.includes("webp")) {
@@ -92,4 +87,6 @@ if (!blobName.includes("webp")) {
 }
 ```
 
-By implementing these strategies, I drastically reduced image loading times. WebP conversion and dynamic compression ensured a fast, high-quality experience across devices.
+## Conclusion
+
+By automating image compression and WebP conversion using Azure Blob Triggers, I significantly improved loading times across devices and networks. For context, the 12 images displayed on the screen were the largest content elements on my page. The combination of dynamic compression and WebP ensures a balance between small file sizes and high-quality visuals, optimizing performance for a better user experience. 
