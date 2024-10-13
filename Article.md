@@ -15,11 +15,11 @@ if (!properties.cacheControl) {
 }
 ```
 
-# Step 2: Lossy Compression
+## Step 2: Lossy Compression
 
 Next, I began compressing images lossily. For smaller elements like cards, I created a lower resolution version, reserving the high-resolution version for larger displays. This reduced file sizes significantly and optimized the experience for different device sizes.
 
-# Step 3: WebP Format with 80% Compression
+## Step 3: WebP Format with 80% Compression
 
 For all images, I applied an 80% lossy compression to optimize both file size and quality. This compression was ideal for high-quality images, significantly reducing their size while maintaining visual clarity. Once converted, I uploaded the WebP version back to Azure Blob Storage:
 
@@ -35,7 +35,7 @@ await webpBlobClient.upload(webpBuffer, webpBuffer.length, {
 
 This approach cut down the size while still offering a visually sharp image.
 
-# Step 4: Dynamic Compression
+## Step 4: Dynamic Compression
 
 The issue with uniform compression was that low-resolution images suffered too much quality loss. To solve this, I built a dynamic compression algorithm using the Sharp Node.js library. It adjusts compression based on the image resolution:
 
@@ -71,7 +71,7 @@ const convertImageBufferToWebp = async (originalImageBuffer) => {
 };
 ```
 
-# WebP Conversion Workflow
+## WebP Conversion Workflow
 
 Finally, I created a blob trigger that listened for new images uploaded to Azure Blob Storage. When an image was uploaded, I checked if it was already cached. If not, I downloaded the image, converted it to WebP, and uploaded it back to storage:
 
