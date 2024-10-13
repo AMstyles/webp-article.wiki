@@ -9,7 +9,7 @@ I cached the images to speed up subsequent loads. By implementing caching, the w
 ```javascript
 if (!properties.cacheControl) {
   await originalBlobClient.setHTTPHeaders({
-    blobCacheControl: cacheControlValue, //public, max-age:604800 [1week]
+    blobCacheControl: cacheControlValue, //cacheControlValue="public,max-age:604800" [1week]
     blobContentType: properties.contentType,
   });
 }
