@@ -75,6 +75,7 @@ const convertImageBufferToWebp = async (originalImageBuffer) => {
 
 Finally, I created a blob trigger that listened for new images uploaded to Azure Blob Storage. When an image was uploaded, I checked if it was already cached. If not, I downloaded the image, converted it to WebP, and uploaded it back to storage:
 
+```javascript
 if (!blobName.includes("webp")) {
   const downloadBlockBlobResponse = await originalBlobClient.download();
   const chunks = [];
@@ -89,5 +90,6 @@ if (!blobName.includes("webp")) {
     blobHTTPHeaders: { blobContentType: "image/webp" },
   });
 }
+```
 
 By implementing these strategies, I drastically reduced image loading times. WebP conversion and dynamic compression ensured a fast, high-quality experience across devices.
