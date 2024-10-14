@@ -1,6 +1,6 @@
 # Optimizing Image Performance with Azure Blob Storage, Compression, and WebP Conversion
 
-When I first encountered slow loading times on our website, especially with large *[PNG]: Portable Network Graphics* and *[JPEG]: Joint Photographic Experts Group* images, I realized that optimizing image performance was crucial for improving user experience, particularly for those on slower networks. Using Azure Blob Triggers, I set up an automated process to listen for image uploads, apply dynamic compression, and convert images to the efficient WebP format.
+When I first encountered slow loading times on our website, especially with large *[PNG]: Portable Network Graphics and *[JPEG]: Joint Photographic Experts Group images, I realized that optimizing image performance was crucial for improving user experience, particularly for those on slower networks. Using Azure Blob Triggers, I set up an automated process to listen for image uploads, apply dynamic compression, and convert images to the efficient WebP format.
 
 ## Step 1: Caching
 
