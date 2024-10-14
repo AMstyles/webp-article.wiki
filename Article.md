@@ -1,6 +1,6 @@
 # Optimizing Image Performance with Azure Blob Storage, Compression, and WebP Conversion
 
-When I first encountered slow loading times on our website, especially with large [PNG](https://en.wikipedia.org/wiki/PNG) and [JPEG](https://en.wikipedia.org/wiki/JPEG), I realized that optimizing image performance was crucial for improving user experience, particularly for those on slower networks. Using Azure Blob Triggers, I set up an automated process to listen for image uploads, apply dynamic compression, and convert images to the efficient WebP format.
+When I first encountered slow loading times on our website, especially with large [PNG](https://en.wikipedia.org/wiki/PNG) and [JPEG](https://en.wikipedia.org/wiki/JPEG), I realized that optimizing image performance was crucial for improving user experience, particularly for those on slower networks. However, since I have no control over content generation (as it’s done by another entity), my role was to consume and serve their content efficiently. Using Azure Blob Triggers, I set up an automated process to listen for image uploads, apply dynamic compression, and convert images to the efficient WebP format.
 
 ## Step 1: Caching
 
@@ -47,7 +47,7 @@ const convertImageBufferToWebp = async (originalImageBuffer) => {
   const { width, height, size: originalSize } = await image.metadata();
 
   let quality;
-  if (originalSize <= targetSizeBytes) {
+  if (originalSize <= targetSizeBytes) {//100KB for this use-case
     quality = 100;
   } else if (width * height > 2000 * 2000) {
     quality = 40;
