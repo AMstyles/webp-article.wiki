@@ -23,7 +23,7 @@ I started experimenting with lossy compression, I applied lossy compression to r
 
 ## Step 3: WebP Format with 80% Compression
 
-Next I started looking into WebP, a modern image format that offers excellent compression without compromising quality. I applied 80% lossy compression to all images, reducing file sizes by up to 95%, and then uploaded the WebP versions back to Azure Blob Storage:
+Next I started looking into **[https://en.wikipedia.org/wiki/WebP](WebP)**, a modern image format that offers excellent compression without compromising quality. I applied 80% lossy compression to all images, reducing file sizes by up to 95%, and then uploaded the WebP versions back to Azure Blob Storage:
 
 ```javascript
 const webpBuffer = await sharp(originalImageBuffer)
