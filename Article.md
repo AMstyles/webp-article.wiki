@@ -72,7 +72,7 @@ This algorithm is fairly straightforward at the moment, focusing on adjusting co
 
 ## WebP Conversion Workflow
 
-Using Azure Blob Triggers, I set up a workflow to listen for new image uploads to Azure Blob Storage. Upon upload, the system checks if an image is already cached. If not, add caching headers to the blob. If the image is not already in WebP Format it downloads the image, applies WebP conversion and compression, and then re-uploads it back to storage:
+Using Azure Blob Triggers, I set up a workflow to listen for new image uploads to Azure Blob Storage. Upon upload, the system checks if an image is already cached. If not, add caching headers to the blob. If the image is not already in WebP Format it downloads the image, applies WebP conversion and compression and then re-uploads it back to storage:
 
 ```javascript
 if (!blobName.includes("webp")) { //prevents an infinite loop
