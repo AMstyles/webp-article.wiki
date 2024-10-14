@@ -21,9 +21,9 @@ Even though caching improved subsequent loads, the initial load was still slow. 
 
 I started experimenting with [Lossy Compression](https://en.wikipedia.org/wiki/Lossy_compression), which reduces file sizes by selectively discarding some data thereby reducing the image quality. I applied lossy compression to reduce file sizes, keeping the balance between quality and performance. For smaller elements like cards, I generated a lower-resolution version for smaller cards while keeping high-resolution images for larger displays in their original formats (JPEG/PNG), I used an [online tool](https://cloudconvert.com/jpeg-to-webp) for this as I was just experimenting.
 
-## Step 3: WebP Format with 80% Compression
+## Step 3: WebP Format with Compression, retaining 80% Quality.
 
-Next, I started looking into **[WebP](https://en.wikipedia.org/wiki/WebP)**, a modern image format that offers excellent compression without compromising quality. I applied 80% lossy compression to all images, reducing file sizes by up to 95% and then uploaded the WebP versions back to Azure Blob Storage. For the compression and conversion, I used the [Sharp](https://www.npmjs.com/package/sharp) Node.js library, a high-performance library for image processing. It allows you to resize, convert, and manipulate images in various formats quickly and efficiently. It is suitable for handling large images and bulk processing with minimal memory usage.
+Next, I started looking into **[WebP](https://en.wikipedia.org/wiki/WebP)**, a modern image format that offers excellent compression without compromising quality. I applied 80% quality lossy compression to all images, reducing file sizes by up to 95% and then uploaded the WebP versions back to Azure Blob Storage. For the compression and conversion, I used the [Sharp](https://www.npmjs.com/package/sharp) Node.js library, a high-performance library for image processing. It allows you to resize, convert, and manipulate images in various formats quickly and efficiently. It is suitable for handling large images and bulk processing with minimal memory usage.
 
 ```javascript
 const sharp = require("sharp");
