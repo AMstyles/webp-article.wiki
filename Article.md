@@ -95,4 +95,4 @@ if (!blobName.includes("webp")) { //prevents an infinite loop
 
 ## Conclusion
 
-By automating image compression and WebP conversion using Azure Blob Triggers, I significantly improved loading times across devices and networks🚀. For context, the 12 images displayed on the screen were the largest content elements on my page. The combination of dynamic compression and WebP ensures a balance between small file sizes and high-quality visuals, optimizing performance for a better user experience. 
+By automating image compression and WebP conversion using Azure Blob Triggers, I significantly improved loading times across devices and networks🚀. For context, there are about 12 images displayed on the screen, which were the largest content elements on my page, making them critical for performance. The combination of dynamic compression and WebP conversion strikes a balance between reducing file sizes and maintaining high-quality visuals, ultimately optimizing performance for a smoother user experience.
