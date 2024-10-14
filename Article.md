@@ -15,7 +15,7 @@ if (!properties.cacheControl) {
 }
 ```
 
-This only helps for subsequent loads, the first load was still as slow so I had to find ways to improve that as wel.
+While caching improved subsequent loads, the initial load was still slow. I realized I needed to explore additional optimization strategies to enhance that first load as well.”
 
 ## Step 2: Lossy Compression
 
