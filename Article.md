@@ -68,7 +68,7 @@ const convertImageBufferToWebp = async (originalImageBuffer) => {
 };
 ```
 
-This algorithm is fairly straightforward at the moment, focusing on adjusting compression based on image dimensions and size. However, I’ll continue researching ways to enhance it, ensuring it’s more adaptive and robust for various image types and requirements.”
+This algorithm is fairly straightforward at the moment, focusing on adjusting compression based on image dimensions and size. However, I’ll continue researching ways to enhance it, ensuring it’s more adaptive and robust for various image types and requirements.
 
 ## WebP Conversion Workflow
 
