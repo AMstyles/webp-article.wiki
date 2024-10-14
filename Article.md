@@ -37,7 +37,7 @@ await webpBlobClient.upload(webpBuffer, webpBuffer.length, {
 
 ## Step 4: Dynamic Compression
 
-Uniform compression caused quality loss in low-resolution images, so I built a dynamic compression algorithm using the Sharp Node.js library. This algorithm compresses images based on their resolution, allowing higher compression for larger images and lighter compression for smaller ones:
+Uniform compression caused quality loss in low-resolution images, so I built a dynamic compression algorithm using the [Sharp](https://www.npmjs.com/package/sharp) Node.js library. This algorithm compresses images based on their resolution, allowing higher compression for larger images and lighter compression for smaller ones:
 
 ```javascript
 const convertImageBufferToWebp = async (originalImageBuffer) => {
@@ -68,7 +68,7 @@ const convertImageBufferToWebp = async (originalImageBuffer) => {
 };
 ```
 
-This is quite simple but I'll continue to research ways to make this algorithm more robust.
+This algorithm is fairly straightforward at the moment, focusing on adjusting compression based on image dimensions and size. However, I’ll continue researching ways to enhance it, ensuring it’s more adaptive and robust for various image types and requirements.”
 
 ## WebP Conversion Workflow
 
