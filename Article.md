@@ -19,7 +19,7 @@ Even though caching improved subsequent loads, the initial load was still slow. 
 
 ## Step 2: Lossy Compression
 
-I started experimenting with [Lossy Compression](https://en.wikipedia.org/wiki/Lossy_compression), which reduces file sizes by selectively discarding some data. I applied lossy compression to reduce file sizes, keeping the balance between quality and performance. For smaller elements like cards, I generated a lower-resolution version for smaller cards while keeping high-resolution images for larger displays in their original formats (JPEG/PNG), I used an [online tool](https://cloudconvert.com/jpeg-to-webp) for this as I was just experimenting.
+I started experimenting with [Lossy Compression](https://en.wikipedia.org/wiki/Lossy_compression), which reduces file sizes by selectively discarding some data thereby reducing the image quality. I applied lossy compression to reduce file sizes, keeping the balance between quality and performance. For smaller elements like cards, I generated a lower-resolution version for smaller cards while keeping high-resolution images for larger displays in their original formats (JPEG/PNG), I used an [online tool](https://cloudconvert.com/jpeg-to-webp) for this as I was just experimenting.
 
 ## Step 3: WebP Format with 80% Compression
 
