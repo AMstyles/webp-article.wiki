@@ -4,7 +4,7 @@ When I first encountered slow loading times on our website, especially with larg
 
 ## Step 1: Caching
 
-Since the content along with its images rarely changes, I implemented caching to reduce load times for repeated views. The cache stores images locally, cutting down the time it takes to reload the same resources, [Example here](https://amstyles.github.io/web-image-optimisation-sample/). Below is an example of how I added cache headers when the image isn’t cached yet:
+Since the content along with its images rarely changes, I implemented caching to reduce load times for repeated views. The cache stores images locally, cutting down the time it takes to reload the same resources, [Example here](https://amstyles.github.io/web-image-optimisation-sample/) & [Performance figures](https://amstyles.github.io/web-image-optimisation-sample/uncompressed_results.html). Below is an example of how I added cache headers when the image isn’t cached yet:
 
 ```javascript
 if (!properties.cacheControl) {
@@ -23,7 +23,7 @@ I started experimenting with [Lossy Compression](https://en.wikipedia.org/wiki/L
 
 ## Step 3: WebP Format with Compression, retaining 80% Quality.
 
-Next, I started looking into **[WebP](https://en.wikipedia.org/wiki/WebP)**, a modern image format that offers excellent compression without compromising quality. I applied 80% quality lossy compression to all images, reducing file sizes by up to 95% and then uploaded the WebP versions back to Azure Blob Storage. For the compression and conversion, I used the [Sharp](https://www.npmjs.com/package/sharp) Node.js library, a high-performance library for image processing. It allows you to resize, convert, and manipulate images in various formats quickly and efficiently. It is suitable for handling large images and bulk processing with minimal memory usage.
+Next, I started looking into **[WebP](https://en.wikipedia.org/wiki/WebP)**, a modern image format that offers excellent compression without compromising quality. I applied 80% quality lossy compression to all images, reducing file sizes by up to 95% and then uploaded the WebP versions back to Azure Blob Storage. You can [compare quality here](https://amstyles.github.io/web-image-optimisation-sample/compare.html). For the compression and conversion, I used the [Sharp](https://www.npmjs.com/package/sharp) Node.js library, a high-performance library for image processing. It allows you to resize, convert, and manipulate images in various formats quickly and efficiently. It is suitable for handling large images and bulk processing with minimal memory usage.
 
 ```javascript
 const sharp = require("sharp");
@@ -70,7 +70,7 @@ const convertImageBufferToWebp = async (originalImageBuffer) => {
 };
 ```
 
-This algorithm is fairly straightforward at the moment, focusing on adjusting compression based on image dimensions and size. However, I’ll continue researching ways to enhance it, ensuring it’s more adaptive and robust for various image types and requirements.
+This algorithm is fairly straightforward at the moment, focusing on adjusting compression based on image dimensions and size. However, I’ll continue researching ways to enhance it, ensuring it’s more adaptive and robust for various image types and requirements. Checkout an [Example here](https://amstyles.github.io/web-image-optimisation-sample/webp-images.html) & [Performance figures here](https://amstyles.github.io/web-image-optimisation-sample/compressed_results.html).
 
 ## WebP Conversion Workflow
 
