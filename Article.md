@@ -4,7 +4,7 @@ When I first encountered slow loading times on our website, especially with larg
 
 ## Step 1: Caching
 
-Since the content along with its images rarely changes, I implemented caching to reduce load times for repeated views. The cache stores images locally, cutting down the time it takes to reload the same resources. Below is an example of how I added cache headers when the image isn’t cached yet:
+Since the content along with its images rarely changes, I implemented caching to reduce load times for repeated views. The cache stores images locally, cutting down the time it takes to reload the same resources.[Example here](https://amstyles.github.io/web-image-optimisation-sample/) Below is an example of how I added cache headers when the image isn’t cached yet:
 
 ```javascript
 if (!properties.cacheControl) {
